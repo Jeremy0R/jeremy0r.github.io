@@ -121,7 +121,7 @@ import '../styles/global.css';
       </section>
 
       <section id="portfolio" class="space-y-12">
-        <h2 class="text-4xl font-serif text-center text-[#D6B57E]">Portfolio</h2>
+        <h2 class="text-4xl font-serif text-center text-[#D6B57E]">Portafolio</h2>
 
         <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 pt-8">
             
@@ -142,6 +142,9 @@ import '../styles/global.css';
 
             <div class="md:col-span-9 flex flex-col gap-10">
                 
+                <p id="project-description" class="text-gray-300 text-lg md:text-xl text-center max-w-3xl mx-auto leading-relaxed bg-[#1C212D] p-6 rounded-2xl border border-gray-800/50 shadow-lg">
+                   </p>
+
                 <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                    </div>
 
@@ -151,8 +154,8 @@ import '../styles/global.css';
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 transition-transform"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                     </a>
                     
-                    <p class="text-gray-400 text-lg md:text-xl text-center max-w-2xl">
-                        *Nota... Los proyectos se trabajaron en colaboración con mis colegas de trabajo, las vistas aquí presentadas son aquellas en las que mi participación fue activa.
+                    <p class="text-gray-500 text-base md:text-lg text-center max-w-2xl italic">
+                        *Nota: Los proyectos se trabajaron en colaboración con mis colegas, las vistas aquí presentadas son aquellas en las que mi participación fue activa.
                     </p>
                 </div>
 
@@ -222,6 +225,7 @@ import '../styles/global.css';
       const portfolioData = {
         dxicode: {
           url: "https://dxicode.com/",
+          description: "<strong class='text-[#D6B57E]'>DXICODE:</strong> Para este proyecto se necesitaba una landing page que reflejara la identidad de marca de DxiCode, una empresa de desarrollo de software. El diseño se centró en resaltar la innovación y la calidad de sus servicios, utilizando una paleta de colores vibrante y elementos visuales modernos para atraer a su público objetivo.<br><br><strong class='text-[#D6B57E]'>Mi participación:</strong> Diseño de interfaz, maquetación responsive, implementación de animaciones y optimización para SEO. El resultado fue una landing page atractiva y funcional que ayudó a aumentar la visibilidad de DxiCode y a generar más leads.",
           images: [
             "/LANDING-BETADXI/D1.png",
             "/LANDING-BETADXI/D2.png",
@@ -239,6 +243,7 @@ import '../styles/global.css';
         },
         tiven: {
           url: "https://tiven.app/",
+          description: "<strong class='text-[#D6B57E]'>TIVEN:</strong> ¿Tu negocio tiene problemas por mala organización en sus citas? TIVEN es la solución. Es una plataforma de gestión de reservas para salones de belleza, diseñada para simplificar la administración de citas, mejorar la experiencia del cliente y aumentar la eficiencia operativa. Con una interfaz intuitiva y funciones personalizadas, TIVEN ayuda a los salones a optimizar su flujo de trabajo.<br><br><strong class='text-[#D6B57E]'>Mi participación:</strong> Diseño de interfaz, desarrollo front-end, integración con API de reservas y pruebas de usabilidad. El resultado fue una plataforma fácil de usar con diferentes módulos integrados que mejoró significativamente la gestión de citas.",
           images: [
             "/TIVEN/T1.png",
             "/TIVEN/T2.png",
@@ -253,6 +258,7 @@ import '../styles/global.css';
         },
         hechoencasa: {
           url: "https://drive.google.com/file/d/1MAEw9CQmHYx_CuG5l__pcm-SqG24Jjff/view",
+          description: "<strong class='text-[#D6B57E]'>Hecho en casa:</strong> Como parte de los requerimientos, se necesitaba un sistema que permitiera mostrar postres y automatizar la toma de pedidos de un negocio local de repostería. El diseño se enfocó en crear una experiencia visualmente atractiva y fácil de navegar, con un proceso de pedido simplificado para los clientes.<br><br><strong class='text-[#D6B57E]'>Mi participación:</strong> Líder de equipo de front-end, Diseño de interfaz, desarrollo front-end y pruebas de usabilidad. El resultado fue una plataforma que permitió automatizar ventas en línea y mejorar la experiencia de sus clientes al facilitar el pedido y pago.",
           images: [
             "/Hecho-en-casa/E1.png",
             "/Hecho-en-casa/E2.png",
@@ -268,6 +274,7 @@ import '../styles/global.css';
         },
         unistmo: {
           url: "https://unistmo-landing.pages.dev/",
+          description: "<strong class='text-[#D6B57E]'>UNISTMO:</strong> El proyecto consistió en rediseñar el sitio web de la Universidad del Istmo para mejorar su apariencia visual, usabilidad y funcionalidad. El objetivo era crear una plataforma moderna y atractiva que reflejara la identidad de la universidad y facilitara el acceso a la información para estudiantes, profesores y visitantes.<br><br><strong class='text-[#D6B57E]'>Mi participación:</strong> Diseño de interfaz, paleta de colores, diseño de banners y componentes, desarrollo front-end, integración con sistemas internos de la universidad y coordinación de pruebas de usabilidad.",
           images: [
             "/UNISTMO/U1.png",
             "/UNISTMO/U2.png",
@@ -286,6 +293,7 @@ import '../styles/global.css';
       const buttons = document.querySelectorAll('.portfolio-tab');
       const gallery = document.getElementById('gallery-grid');
       const moreInfoBtn = document.getElementById('more-info-btn');
+      const projectDescription = document.getElementById('project-description');
 
       // Lightbox
       const lightbox = document.getElementById('lightbox');
@@ -303,10 +311,17 @@ import '../styles/global.css';
         currentProjectImages = data.images;
         currentImageIndex = 0;
         
+        // Actualizar el texto descriptivo
+        projectDescription.innerHTML = data.description;
+        
         gallery.innerHTML = '';
         data.images.forEach((imgSrc, index) => {
           const div = document.createElement('div');
-          div.className = "aspect-square bg-[#1C212D] border border-gray-800 rounded-xl overflow-hidden hover:border-[#D6B57E]/50 transition-all duration-300 shadow-xl cursor-zoom-in group";
+          
+          // Lógica para ocultar en celular a partir de la imagen 7 (índice 6)
+          let visibilityClass = index >= 6 ? 'hidden sm:block' : '';
+          
+          div.className = `aspect-square bg-[#1C212D] border border-gray-800 rounded-xl overflow-hidden hover:border-[#D6B57E]/50 transition-all duration-300 shadow-xl cursor-zoom-in group ${visibilityClass}`;
           div.innerHTML = `<img src="${imgSrc}" alt="Captura del proyecto" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100" loading="lazy" />`;
           
           // Evento abrir Lightbox
